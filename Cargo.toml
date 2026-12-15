@@ -1,0 +1,30 @@
+[package]
+name = "messagio"
+version = "0.1.0"
+edition = "2021"
+description = "Bounded server-side client for the Messagio customer API, CRM ingest and webhook verification"
+license = "Apache-2.0"
+authors = ["Messagio Inc. <support@messag.io>"]
+repository = "https://github.com/autopus-ai/messagio-rust"
+homepage = "https://messag.io"
+readme = "README.md"
+
+[features]
+default = []
+# A synchronous facade that drives the async client on a private current-thread runtime.
+blocking = ["tokio/rt"]
+# Internal: the operation dispatch table the conformance harness replays vectors through.
+conformance = []
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+hmac = "0.12"
+sha2 = "0.10"
+thiserror = "2"
+getrandom = "0.2"
+tokio = { version = "1", default-features = false, features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "time"] }
