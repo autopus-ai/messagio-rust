@@ -125,7 +125,7 @@ identify, batch}`.
 
 ## Generated operations
 
-409 operations, generated from the contract.
+411 operations, generated from the contract.
 
 | Rust method (`ApiClient`) | Operation | Origin | Method/path | Notes |
 |---|---|---|---|---|
@@ -343,6 +343,7 @@ identify, batch}`.
 | `cancel_rcs_message` | `messages.cancelRcsMessage` | public | `POST /v1/workspaces/{workspace_id}/rcs/messages/{message_id}/cancel` | idempotency key, 202 pending |
 | `cancel_rcs_message_group` | `messages.cancelRcsMessageGroup` | public | `POST /v1/workspaces/{workspace_id}/rcs/message-groups/{group_id}/cancel` | idempotency key, 202 pending |
 | `create_audience_snapshot` | `messages.createAudienceSnapshot` | public | `POST /v1/workspaces/{workspace_id}/audience-snapshots` |  |
+| `create_batch` | `messages.createBatch` | public | `POST /v1/workspaces/{workspace_id}/message-batches` | idempotency key, 202 pending |
 | `create_kakao_alimtalk_message` | `messages.createKakaoAlimtalkMessage` | public | `POST /v1/workspaces/{workspace_id}/kakao/alimtalk/messages` | idempotency key, 202 pending |
 | `create_kakao_alimtalk_message_group` | `messages.createKakaoAlimtalkMessageGroup` | public | `POST /v1/workspaces/{workspace_id}/kakao/alimtalk/message-groups` | idempotency key, 202 pending |
 | `create_kakao_brand_message` | `messages.createKakaoBrandMessage` | public | `POST /v1/workspaces/{workspace_id}/kakao/brand-messages` | idempotency key, 202 pending |
@@ -360,6 +361,7 @@ identify, batch}`.
 | `dispatch_now_kakao_send_group` | `messages.dispatchNowKakaoSendGroup` | public | `POST /v1/workspaces/{workspace_id}/kakao/send-groups/{group_id}/dispatch-now` | 202 pending |
 | `estimate_message_group` | `messages.estimateMessageGroup` | public | `POST /v1/workspaces/{workspace_id}/message-estimates` |  |
 | `export_messages` | `messages.exportMessages` | p5 | `GET /v1/messages/export` |  |
+| `get_batch` | `messages.getBatch` | public | `GET /v1/workspaces/{workspace_id}/message-batches/{batch_id}` |  |
 | `get_kakao_alimtalk_message` | `messages.getKakaoAlimtalkMessage` | public | `GET /v1/workspaces/{workspace_id}/kakao/alimtalk/messages/{message_id}` |  |
 | `get_kakao_alimtalk_message_group` | `messages.getKakaoAlimtalkMessageGroup` | public | `GET /v1/workspaces/{workspace_id}/kakao/alimtalk/message-groups/{group_id}` |  |
 | `get_kakao_brand_message` | `messages.getKakaoBrandMessage` | public | `GET /v1/workspaces/{workspace_id}/kakao/brand-messages/{message_id}` |  |
